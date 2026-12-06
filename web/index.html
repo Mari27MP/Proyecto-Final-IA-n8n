@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidriería Cristal CR | Arquitectura en Vidrio & Cotizador IA</title>
+
+  <!-- Tipografía moderna de nivel editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos oficiales del widget de chat de n8n -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Paleta Arquitectónica: Cristal, Acero y Pizarra */
+      --obsidian: #070d19;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --alabaster: #edf2f7;
+      --ice: #f6f9fc;
+      --white: #ffffff;
+
+      --glacier: #0ea5e9;
+      --glacier-deep: #0284c7;
+      --glacier-glow: #38bdf8;
+      --amber: #f59e0b;
+      --amber-deep: #b45309;
+
+      /* Sombras Neumórficas (superficie clara --alabaster) */
+      --neu-shadow: 7px 7px 16px rgba(15, 23, 42, 0.11), -7px -7px 16px rgba(255, 255, 255, 0.92);
+      --neu-shadow-hover: 9px 9px 20px rgba(15, 23, 42, 0.14), -9px -9px 20px rgba(255, 255, 255, 1);
+      --neu-inset: inset 4px 4px 10px rgba(15, 23, 42, 0.12), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+
+      /* Personalización del widget de n8n */
+      --chat--color-primary: #0f172a;
+      --chat--color-primary-shade-50: #1e293b;
+      --chat--color-primary-shade-100: #070d19;
+      --chat--color-secondary: #0ea5e9;
+      --chat--window--width: 390px;
+      --chat--window--height: 580px;
+      --chat--header--background: linear-gradient(135deg, #070d19 0%, #0f2942 100%);
+      --chat--header--color: #ffffff;
+      --chat--toggle--background: #0ea5e9;
+      --chat--toggle--hover--background: #0284c7;
+      --chat--toggle--active--background: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--alabaster);
+      color: var(--slate-900);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* =========================================
+       NAVEGACIÓN FLOTANTE (GLASSMORPHISM)
+       ========================================= */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, calc(100% - 32px));
+      z-index: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(7, 13, 25, 0.25);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--glacier-glow), var(--glacier-deep));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.45);
+    }
+
+    .brand span {
+      color: var(--glacier-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--glacier), var(--glacier-deep));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.58rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.5);
+    }
+
+    /* =========================================
+       HERO FULL BLEED + GRADIENT MESH + PARALLAX
+       ========================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 7.5rem 1.5rem 5rem;
+      background-color: var(--obsidian);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Gradient Mesh animado en capas */
+    .mesh-bg {
+      position: absolute;
+      inset: -15%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(14, 165, 233, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 72% 78%, rgba(99, 102, 241, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 25% 85%, rgba(2, 132, 199, 0.26) 0%, transparent 45%),
+        linear-gradient(160deg, #050a14 0%, #0b192c 55%, #071224 100%);
+      filter: saturate(1.15);
+      will-change: transform;
+    }
+
+    /* Paneles geométricos de vidrio con efecto parallax */
+    .glass-pane {
+      position: absolute;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .pane-1 {
+      width: 340px;
+      height: 420px;
+      top: 12%;
+      right: 6%;
+      transform: rotate(12deg);
+    }
+
+    .pane-2 {
+      width: 240px;
+      height: 240px;
+      bottom: 10%;
+      left: 4%;
+      transform: rotate(-16deg);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.6rem;
+    }
+
+    .btn-glass-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.95rem 1.8rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.38);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-glass-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.55);
+    }
+
+    .btn-glass-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 0.95rem 1.6rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-glass-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 2.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.5rem;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .metric span {
+      font-size: 0.82rem;
+      color: var(--slate-400);
+    }
+
+    /* Tarjeta Glassmorphism destacada en el Hero */
+    .hero-glass-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
+      padding: 1.85rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .glass-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card-header .title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .quote-preview-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .quote-preview-row strong {
+      color: #ffffff;
+    }
+
+    .quote-total {
+      margin-top: 1.2rem;
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quote-total span {
+      font-size: 0.85rem;
+      color: #bae6fd;
+    }
+
+    .quote-total strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
+
+    .glass-card-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--slate-400);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* =========================================
+       CONTENEDOR GENERAL Y BOTONES NEUMÓRFICOS
+       ========================================= */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem;
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 3rem;
+    }
+
+    .section-header.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--glacier-deep);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      color: var(--slate-900);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      font-size: 1.02rem;
+    }
+
+    /* Botón Neumórfico con sombras suaves */
+    .btn-neu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--alabaster);
+      color: var(--slate-900);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 0.8rem 1.4rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: var(--neu-shadow);
+      transition: all 0.22s ease;
+    }
+
+    .btn-neu:hover {
+      color: var(--glacier-deep);
+      box-shadow: var(--neu-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-neu:active {
+      box-shadow: var(--neu-inset);
+      transform: translateY(0);
+    }
+
+    .btn-neu-accent {
+      background: linear-gradient(145deg, #f3f7fb, #e3ebf4);
+      color: var(--glacier-deep);
+    }
+
+    /* =========================================
+       BENTO GRID (CATÁLOGO DE PRODUCTOS)
+       ========================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.35rem;
+    }
+
+    .bento-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.09);
+    }
+
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-8 { grid-column: span 8; }
+
+    /* Tarjeta oscura con Gradient Mesh dentro del Bento */
+    .bento-card.dark-mesh {
+      background:
+        radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.35), transparent 50%),
+        radial-gradient(circle at 12% 90%, rgba(99, 102, 241, 0.28), transparent 50%),
+        #0b1426;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bento-card.dark-mesh p {
+      color: #cbd5e1;
+    }
+
+    .bento-card.dark-mesh .btn-neu {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .bento-card.dark-mesh .btn-neu:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .bento-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.4rem;
+    }
+
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--alabaster);
+      box-shadow: var(--neu-shadow);
+      display: grid;
+      place-items: center;
+      color: var(--glacier-deep);
+    }
+
+    .dark-mesh .bento-icon {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+      color: var(--glacier-glow);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--glacier-deep);
+    }
+
+    .tag.visita {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--amber-deep);
+    }
+
+    .dark-mesh .tag.visita {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.3);
+    }
+
+    .bento-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .bento-card p {
+      color: var(--slate-600);
+      font-size: 0.94rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* =========================================
+       SPLIT SCREEN (CÓMO FUNCIONA EL AGENTE IA)
+       ========================================= */
+    .split-wrapper {
+      background: linear-gradient(180deg, #e7eef6 0%, var(--alabaster) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .split-screen {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .split-visual {
+      position: relative;
+      border-radius: 28px;
+      padding: 2.5rem;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.42), transparent 52%),
+        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.35), transparent 52%),
+        #070d19;
+      box-shadow: 0 28px 60px rgba(7, 13, 25, 0.25);
+      overflow: hidden;
+    }
+
+    .split-glass-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mini-glass-tile {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 1.15rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tile-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .mini-glass-tile h4 {
+      font-size: 0.96rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .mini-glass-tile p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .split-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin: 2rem 0 2.4rem;
+    }
+
+    .split-step {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+
+    .step-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--alabaster);
+      box-shadow: var(--neu-shadow);
+      color: var(--glacier-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .split-step h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .split-step p {
+      font-size: 0.93rem;
+      color: var(--slate-600);
+    }
+
+    /* =========================================
+       MASONRY GALLERY (PROYECTOS E INSPIRACIÓN)
+       ========================================= */
+    .masonry {
+      column-count: 3;
+      column-gap: 1.35rem;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.35rem;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--slate-900);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      cursor: pointer;
+    }
+
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .masonry-item.tall img { height: 390px; }
+    .masonry-item.medium img { height: 280px; }
+    .masonry-item.short img { height: 220px; }
+
+    .masonry-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .masonry-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: rgba(7, 13, 25, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .masonry-caption span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .masonry-caption h4 {
+      font-size: 1.02rem;
+      margin-top: 0.15rem;
+    }
+
+    /* =========================================
+       CTA FINAL + FOOTER
+       ========================================= */
+    .cta-banner {
+      max-width: 1180px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+
+    .cta-box {
+      border-radius: 30px;
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.35), transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.3), transparent 50%),
+        #070d19;
+      box-shadow: 0 24px 55px rgba(7, 13, 25, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    footer {
+      background: var(--obsidian);
+      color: var(--slate-400);
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner strong {
+      color: #ffffff;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .split-screen {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-span-7,
+      .bento-span-5,
+      .bento-span-4,
+      .bento-span-8 {
+        grid-column: span 12;
+      }
+
+      .masonry {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a {
+        display: none;
+      }
+
+      .masonry {
+        column-count: 1;
+      }
+
+      .hero-metrics {
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN GLASSMORPHISM -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+          <line x1="12" y1="22" x2="12" y2="15.5"></line>
+          <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+        </svg>
+      </div>
+      Vidriería <span>Cristal CR</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#galeria">Proyectos</a>
+      <button class="nav-cta" onclick="abrirChat()">Cotizar con IA</button>
+    </nav>
+  </header>
+
+  <!-- HERO FULL BLEED + GRADIENT MESH + PARALLAX -->
+  <section class="hero">
+    <div class="mesh-bg" id="parallaxMesh"></div>
+    <div class="glass-pane pane-1" id="parallaxPane1"></div>
+    <div class="glass-pane pane-2" id="parallaxPane2"></div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          Asistente Inteligente activo · Respuesta inmediata
+        </div>
+        <h1>Arquitectura en vidrio y espejos a la medida</h1>
+        <p>
+          Cotizá en segundos con nuestro agente de inteligencia artificial: calculamos áreas,
+          te enviamos el desglose oficial a tu correo y coordinamos visita técnica cuando tu proyecto lo requiere.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-glass-primary" onclick="abrirChat()">Iniciar cotización ahora</button>
+          <a href="#catalogo" class="btn-glass-secondary">Explorar catálogo</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>7 líneas</strong>
+            <span>Vidrio templado y espejos</span>
+          </div>
+          <div class="metric">
+            <strong>&lt; 30 seg</strong>
+            <span>Cálculo exacto en colones</span>
+          </div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Respaldo por correo y taller</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Glassmorphism de demostración -->
+      <div class="hero-glass-card">
+        <div class="glass-card-header">
+          <span class="title">Vista previa de cotización IA</span>
+          <span class="status-chip">En línea</span>
+        </div>
+        <div class="quote-preview-row">
+          <span>Producto</span>
+          <strong>Puerta de baño templada</strong>
+        </div>
+        <div class="quote-preview-row">
+          <span>Dimensiones</span>
+          <strong>90 × 190 cm (1.71 m²)</strong>
+        </div>
+        <div class="quote-preview-row">
+          <span>Instalación profesional</span>
+          <strong>Incluida</strong>
+        </div>
+        <div class="quote-preview-row">
+          <span>Visita técnica</span>
+          <strong style="color:#fcd34d;">Requerida · Aviso al taller</strong>
+        </div>
+        <div class="quote-total">
+          <span>Estimado referencial</span>
+          <strong>₡196 650</strong>
+        </div>
+        <div class="glass-card-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Se registra en sistema y se envía el detalle a tu Gmail al instante.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO GRID: CATÁLOGO DE PRODUCTOS -->
+  <section class="section" id="catalogo">
+    <div class="section-header">
+      <span class="eyebrow">Catálogo a la medida</span>
+      <h2>Soluciones de precisión para cada espacio</h2>
+      <p>Elegí el tipo de proyecto que buscás y hacé clic en cotizar para que nuestro agente calcule tu presupuesto exacto.</p>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Tarjeta destacada oscura -->
+      <article class="bento-card dark-mesh bento-span-7">
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                <line x1="12" y1="3" x2="12" y2="21"></line>
+                <circle cx="9.5" cy="12" r="0.8" fill="currentColor"></circle>
+                <circle cx="14.5" cy="12" r="0.8" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span class="tag visita">Requiere visita técnica</span>
+          </div>
+          <h3>Puertas de baño en vidrio templado</h3>
+          <p>
+            Sistemas corredizos y batientes de alta seguridad con herrajes en acero inoxidable.
+            Incluye verificación de medidas en sitio para garantizar un cierre hermético y acabado impecable.
+          </p>
+        </div>
+        <div>
+          <button class="btn-neu" onclick="abrirChat()">Cotizar puerta de baño →</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta Espejos -->
+      <article class="bento-card bento-span-5">
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="5" y="3" width="14" height="18" rx="7"></rect>
+                <line x1="9" y1="8" x2="11" y2="6"></line>
+                <line x1="9" y1="12" x2="14" y2="7"></line>
+              </svg>
+            </div>
+            <span class="tag">Entrega ágil</span>
+          </div>
+          <h3>Espejos para baño y decoración</h3>
+          <p>
+            Cortes exactos con bordes pulidos para baños, vestidores y locales comerciales, con o sin instalación.
+          </p>
+        </div>
+        <div>
+          <button class="btn-neu btn-neu-accent" onclick="abrirChat()">Cotizar espejo →</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta Ventanas -->
+      <article class="bento-card bento-span-4">
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+              </svg>
+            </div>
+            <span class="tag">Residencial</span>
+          </div>
+          <h3>Ventanas y ventanales</h3>
+          <p>Vidrio claro, bronce o laminado para obra nueva o reemplazos precisos.</p>
+        </div>
+        <div>
+          <button class="btn-neu" onclick="abrirChat()">Cotizar ventanas →</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta Vidrio Templado y Laminado -->
+      <article class="bento-card bento-span-4">
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"></path>
+              </svg>
+            </div>
+            <span class="tag">Seguridad</span>
+          </div>
+          <h3>Vidrio templado y laminado</h3>
+          <p>Resistencia superior para barandas, sobres de mesa, techos y estructuras.</p>
+        </div>
+        <div>
+          <button class="btn-neu" onclick="abrirChat()">Cotizar seguridad →</button>
+        </div>
+      </article>
+
+      <!-- Tarjeta Proyectos Grandes -->
+      <article class="bento-card bento-span-4">
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+            </div>
+            <span class="tag visita">&gt; ₡300 000</span>
+          </div>
+          <h3>Divisiones y fachadas</h3>
+          <p>Cerramientos corporativos y locales. Todo proyecto mayor a ₡300 000 incluye visita técnica.</p>
+        </div>
+        <div>
+          <button class="btn-neu" onclick="abrirChat()">Cotizar proyecto →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPLIT SCREEN: CÓMO FUNCIONA EL AGENTE IA -->
+  <div class="split-wrapper" id="proceso">
+    <div class="split-screen">
+      <!-- Lado izquierdo: Panel oscuro Glassmorphism -->
+      <div class="split-visual">
+        <div style="position:relative; z-index:2; margin-bottom:2rem;">
+          <span class="eyebrow" style="color:#7dd3fc;">Flujo automatizado en n8n</span>
+          <h3 style="font-size:1.75rem; line-height:1.2;">De tu mensaje al taller en menos de un minuto</h3>
+        </div>
+
+        <div class="split-glass-stack">
+          <div class="mini-glass-tile">
+            <div class="tile-badge">IA</div>
+            <div>
+              <h4>Cálculo exacto desde catálogo real</h4>
+              <p>Convierte centímetros a metros y aplica precios vigentes sin errores manuales.</p>
+            </div>
+          </div>
+          <div class="mini-glass-tile">
+            <div class="tile-badge">✉</div>
+            <div>
+              <h4>Registro en Sheets + Envío a Gmail</h4>
+              <p>Genera tu número de cotización y te envía el desglose completo al correo.</p>
+            </div>
+          </div>
+          <div class="mini-glass-tile">
+            <div class="tile-badge">✈</div>
+            <div>
+              <h4>Alerta inmediata al encargado por Telegram</h4>
+              <p>Si el trabajo requiere visita técnica, el equipo recibe el resumen al instante.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lado derecho: Pasos editoriales + botón neumórfico -->
+      <div>
+        <span class="eyebrow">Sin esperas ni formularios largos</span>
+        <h2 style="font-size:clamp(1.85rem, 3vw, 2.5rem); line-height:1.15; margin-bottom:0.8rem;">
+          Cotizá conversando naturalmente
+        </h2>
+        <p style="color:var(--slate-600);">
+          Nuestro asistente te guía paso a paso para recopilar solo los datos necesarios y entregarte un presupuesto claro.
+        </p>
+
+        <div class="split-steps">
+          <div class="split-step">
+            <div class="step-circle">01</div>
+            <div>
+              <h3>Contanos qué necesitás</h3>
+              <p>Indicá producto, medidas aproximadas (en cm o metros), cantidad y si requerís instalación.</p>
+            </div>
+          </div>
+          <div class="split-step">
+            <div class="step-circle">02</div>
+            <div>
+              <h3>Revisá el desglose transparente</h3>
+              <p>Recibís el área calculada, costo del vidrio, instalación y total en colones antes de confirmar.</p>
+            </div>
+          </div>
+          <div class="split-step">
+            <div class="step-circle">03</div>
+            <div>
+              <h3>Confirmá y recibí respaldo</h3>
+              <p>Te llega la cotización por correo y, si aplica visita técnica, notificamos de inmediato al taller.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-neu btn-neu-accent" onclick="abrirChat()">
+          Probar el cotizador ahora →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASONRY GALLERY: PROYECTOS E INSPIRACIÓN -->
+  <section class="section" id="galeria">
+    <div class="section-header center">
+      <span class="eyebrow">Inspiración arquitectónica</span>
+      <h2>Acabados diseñados para durar</h2>
+      <p>Hacé clic en cualquier referencia para abrir el asistente y cotizar un proyecto similar a tus medidas.</p>
+    </div>
+
+    <div class="masonry">
+      <div class="masonry-item tall" onclick="abrirChat()">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Ventanales arquitectónicos en vidrio" loading="lazy" />
+        <div class="masonry-caption">
+          <span>Arquitectura residencial</span>
+          <h4>Ventanales de piso a techo</h4>
+        </div>
+      </div>
+
+      <div class="masonry-item short" onclick="abrirChat()">
+        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80" alt="Puerta de baño en vidrio templado" loading="lazy" />
+        <div class="masonry-caption">
+          <span>Visita técnica incluida</span>
+          <h4>Puertas de baño minimalistas</h4>
+        </div>
+      </div>
+
+      <div class="masonry-item medium" onclick="abrirChat()">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Divisiones de vidrio para oficina" loading="lazy" />
+        <div class="masonry-caption">
+          <span>Espacios corporativos</span>
+          <h4>Divisiones acústicas de oficina</h4>
+        </div>
+      </div>
+
+      <div class="masonry-item medium" onclick="abrirChat()">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Espejo moderno para baño" loading="lazy" />
+        <div class="masonry-caption">
+          <span>Corte a la medida</span>
+          <h4>Espejos pulidos para baño</h4>
+        </div>
+      </div>
+
+      <div class="masonry-item tall" onclick="abrirChat()">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Fachada moderna en vidrio templado" loading="lazy" />
+        <div class="masonry-caption">
+          <span>Alta seguridad</span>
+          <h4>Fachadas y barandas templadas</h4>
+        </div>
+      </div>
+
+      <div class="masonry-item short" onclick="abrirChat()">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Interiores luminosos con vidrio" loading="lazy" />
+        <div class="masonry-caption">
+          <span>Diseño interior</span>
+          <h4>Sobres y detalles decorativos</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-banner">
+    <div class="cta-box">
+      <h2>¿Tenés las medidas listas?</h2>
+      <p>
+        Abrí nuestro cotizador inteligente y recibí tu presupuesto oficial en segundos.
+        Horario de visitas técnicas: lunes a viernes de 8:00 a.m. a 5:00 p.m. y sábados de 8:00 a.m. a 12:00 m.d.
+      </p>
+      <button class="btn-glass-primary" onclick="abrirChat()">Abrir chat de cotización</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Vidriería Cristal CR</strong> · Costa Rica</div>
+      <div>Proyecto IA Aplicada (CUC) · Cotizador conectado a n8n</div>
+    </div>
+  </footer>
+
+  <!-- CONEXIÓN OFICIAL AL AI AGENT DE N8N -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      // 👇 ÚNICA LÍNEA QUE TENÉS QUE CAMBIAR: pegá aquí tu Chat URL de n8n
+      webhookUrl: 'PEGA_AQUI_TU_CHAT_URL_DE_N8N',
+      mode: 'window',
+      showWelcomeScreen: false,
+      defaultLanguage: 'es',
+      initialMessages: [
+        '¡Hola! Bienvenido a Vidriería Cristal CR.',
+        'Decime qué producto de vidrio o espejo necesitás cotizar (por ejemplo: espejo para baño de 80x120 cm).'
+      ],
+      i18n: {
+        es: {
+          title: 'Vidriería Cristal CR',
+          subtitle: 'Cotizador inteligente en línea',
+          footer: '',
+          getStarted: 'Iniciar nueva cotización',
+          inputPlaceholder: 'Escribí tu mensaje aquí...'
+        }
+      }
+    });
+  </script>
+
+  <!-- PARALLAX SUTIL + CONTROL DEL BOTÓN DE CHAT -->
+  <script>
+    function abrirChat() {
+      const toggleBtn = document.querySelector('.chat-window-toggle');
+      if (toggleBtn) {
+        toggleBtn.click();
+      }
+    }
+
+    // Parallax fluido y ligero en el Hero
+    const mesh = document.getElementById('parallaxMesh');
+    const pane1 = document.getElementById('parallaxPane1');
+    const pane2 = document.getElementById('parallaxPane2');
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const y = window.scrollY;
+          if (y < window.innerHeight * 1.2) {
+            if (mesh) mesh.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+            if (pane1) pane1.style.transform = `translate3d(0, ${y * -0.14}px, 0) rotate(${12 + y * 0.01}deg)`;
+            if (pane2) pane2.style.transform = `translate3d(0, ${y * 0.12}px, 0) rotate(${-16 - y * 0.01}deg)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
