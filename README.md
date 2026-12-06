@@ -1,36 +1,63 @@
-# Cotizador inteligente para negocios de trabajos a medida
+# Cotizador Inteligente — Vidriería Cristal CR
 
-Proyecto final del curso **Inteligencia Artificial Aplicada** – Colegio Universitario de Cartago (CUC).
+Proyecto final del curso **Inteligencia Artificial Aplicada (CUC)**.  
+Agente de IA construido en **n8n** que atiende clientes mediante un chatbot embebido en una página web, calcula presupuestos de vidrio y espejos a la medida, registra cada cotización en Google Sheets, envía el desglose por correo electrónico y notifica al encargado del taller por Telegram cuando el proyecto requiere visita técnica.
 
-## Problemática
-En talleres de fabricación a medida (vidriería, carpintería, estructuras de aluminio), los clientes suelen escribir con medidas o datos incompletos. Cotizar a mano toma tiempo y, si la respuesta tarda, el negocio puede perder la venta.
+---
 
-## Solución propuesta
-Un flujo automatizado en **n8n** con un **agente de IA** que:
-1. Conversa con el cliente por un chat web y le pide los datos que faltan (medidas, material, si necesita instalación).
-2. Consulta una lista de precios en **Google Sheets** y calcula un presupuesto estimado.
-3. Envía el desglose del presupuesto por **correo** al cliente.
-4. Si el monto supera un límite o el trabajo requiere visita técnica, envía una alerta por **Telegram** al encargado con el resumen del caso.
+## ¿Qué hace el agente?
 
-## Herramientas
-- n8n (Chat Trigger, AI Agent, Google Sheets, Code, Gmail, Telegram)
-- Modelo de lenguaje: *(por definir)*
-- Google Sheets como lista de precios
+1. **Atiende al cliente** desde la página web (`web/index.html`) o el chat de n8n y solicita los datos necesarios (producto, medidas, cantidad e instalación).
+2. **Consulta el catálogo vigente** en Google Sheets (`Vidriera-Cotizador`, pestaña `Precios`).
+3. **Calcula el presupuesto** con la herramienta `Calculator` (convierte centímetros a metros, calcula el área y suma instalación si aplica).
+4. **Registra la cotización** en Google Sheets (pestaña `Cotizaciones`) con un número único.
+5. **Envía el desglose oficial** al correo del cliente mediante Gmail.
+6. **Alerta al encargado del taller** por Telegram (`Alertar_Encargado`) cuando el producto requiere visita técnica (`requiere_visita = si`) o el total supera los ₡300 000.
+7. **Agenda la visita técnica** *(en integración)* en Google Calendar (`Agendar_Visita`).
+
+---
 
 ## Estructura del repositorio
-| Carpeta | Contenido |
-|---|---|
-| `flujo/` | Archivo JSON exportado de n8n |
-| `docs/` | Documentación de los nodos y su configuración |
-| `presentacion/` | Diapositivas y diagrama del flujo |
-| `datos-prueba/` | Lista de precios de ejemplo y casos de prueba para la demo |
 
-## Integrantes
-- Mariana Méndez Pérez
-- Luis Diego Montero Vargas
-- Nadin Rojas López
-- Claret Rodríguez Jiménez
-- Valeria Chinchilla Sáenz
+| Carpeta / Archivo | Contenido |
+| :--- | :--- |
+| `README.md` | Descripción general, arquitectura y guía de uso del proyecto. |
+| `flujo/` | Versiones exportadas del flujo en n8n (`cotizador-v1.json`, `cotizador-V2.json`, `cotizador-V3.json`). |
+| `web/` | Página web de demostración de **Vidriería Cristal CR** (`index.html`) con el widget oficial de chat de n8n integrado. |
+| `docs/` | Documentación detallada de cada nodo y herramienta del flujo. |
+| `demo/` | Guion para la presentación y demostración en vivo (cero PPT). |
+| `datos-prueba/` | Casos de prueba funcionales y de seguridad del agente. |
 
-## Importante
-No subir claves, tokens ni contraseñas (OpenAI, Gemini, Telegram, Gmail, etc.) a este repositorio, porque es público.
+---
+
+## Arquitectura del flujo en n8n
+
+| Nodo | Tipo | Función |
+| :--- | :--- | :--- |
+| `When chat message received` | Chat Trigger | Recibe los mensajes del cliente desde la web o el chat de n8n. |
+| `AI Agent` | Agente | Orquesta la conversación y decide qué herramienta ejecutar en cada etapa. |
+| `Google Gemini Chat Model` | Modelo LLM | **Gemini 3.1 Flash Lite** (temperatura `0.3`). |
+| `Simple Memory` | Memoria | Recuerda los últimos 10 mensajes de la sesión. |
+| `Consultar_Precios` | Google Sheets Tool | Lee la pestaña `Precios` de la hoja `Vidriera-Cotizador`. |
+| `Calculator` | Tool | Realiza los cálculos de área, costos y total en colones. |
+| `Registrar_Cotizacion` | Google Sheets Tool | Guarda cada cotización en la pestaña `Cotizaciones`. |
+| `Enviar_Correo` | Gmail Tool | Envía el detalle completo de la cotización al cliente. |
+| `Alertar_Encargado` | Telegram Tool | Envía una alerta inmediata al encargado cuando aplica visita técnica. |
+
+---
+
+## Cómo ejecutar el proyecto en local
+
+### 1. Levantar n8n e importar el flujo
+1. Iniciar n8n en local (`npx n8n` o Docker).
+2. Importar `flujo/cotizador-V3.json` desde **Create Workflow → `...` → Import from file**.
+3. Configurar las credenciales propias en cada nodo: **Google Gemini**, **Google Sheets**, **Gmail** y **Telegram**.
+4. En el nodo `When chat message received`, activar **Make Chat Publicly Available**, elegir modo **Embedded Chat** y colocar `*` en **Allowed Origins (CORS)**.
+5. Guardar (`Ctrl + S`) y hacer clic en **Publish** (arriba a la derecha).
+
+### 2. Conectar y abrir la página web (`web/index.html`)
+1. Copiar el **Chat URL** generado en el nodo `When chat message received`.
+2. Abrir `web/index.html`, buscar la línea `webhookUrl:` y pegar el enlace.
+3. Abrir `web/index.html` con **Live Server** en VS Code (o ejecutando `python -m http.server 8000` dentro de la carpeta `web/` y entrando a `http://localhost:8000`).
+
+> **Nota de seguridad:** Este repositorio es público. Antes de subir cualquier versión del flujo `.json`, verificar que no contenga credenciales ni tokens (`GOCSPX`, `AIza` o tokens de Telegram).
