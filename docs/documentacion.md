@@ -498,8 +498,8 @@ El proyecto se desarrolló por versiones (v1 a v4). Primero se definió la probl
 | Mariana Méndez Pérez |Creación del repositorio, hojas de Google Sheets (Precios y Cotizaciones), configuración de Google Cloud (OAuth), versiones v1 y v2 del flujo (agente, prompt base, consulta de precios, calculadora, registro y correo), pruebas iniciales y diagrama del flujo implementado. |                                                                                                                                                                                                     
 | Luis Diego Montero Vargas | index.html con catálogo de Vidriería Cristal CR y chatbot embebido conectado a n8n.                                                                                                                                                   |
 | Nadin Rojas López | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.                                                                                                                                                    |
-| Claret Rodríguez Jiménez | Integración de Google Calendar (`Agendar_Visita`), configuración de credenciales de Google, zonas por cantón y cargo de traslado, validaciones y reglas del agente (v4), pruebas funcionales y de seguridad, conexión de la página web |
-| Valeria Chinchilla Sáenz | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.                                                                                                                                                    |
+| Claret Rodríguez Jiménez | Versión v4 del flujo: Google Calendar (`Agendar_Visita`), zonas por cantón, validaciones y modelo de respaldo. Pruebas funcionales y de seguridad, y corrección de errores del agente. Documentación base, prompt del agente, estructura de las hojas y lista de precios|
+| Valeria Chinchilla Sáenz | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.|
 
 
 
