@@ -4,8 +4,6 @@ Agente de IA en **n8n** que atiende por chat a los clientes de un taller de vidr
 
 Proyecto final del curso **BD-151 Inteligencia Artificial Aplicada**, Colegio Universitario de Cartago (CUC), 2026. Profesor: Osvaldo González Chaves.
 
-![Flujo del Cotizador Inteligente en n8n](capturas/flujo-n8n.png)
-
 ## El problema
 
 Los talleres de vidrio y aluminio a medida reciben consultas con datos incompletos ("¿cuánto cuesta una ventana?"). Para dar un precio, el encargado debe preguntar las medidas, buscar el precio por m², calcular, decidir si hace falta visita técnica y revisar si el cliente vive en la zona. Eso consume tiempo, se pierden clientes por responder tarde y los cálculos a mano pueden tener errores.
