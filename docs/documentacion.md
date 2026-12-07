@@ -350,7 +350,7 @@ Solo se hacen instalaciones y visitas en la **provincia de Cartago**.
 
 ### 7.1 n8n
 1. Iniciar n8n en PowerShell con `n8n` (o `npx n8n`) y entrar a `http://localhost:5678`.
-2. Importar `flujo/cotizador-V4.json` (**Create workflow → `...` → Import from file**).
+2. Importar `flujo/cotizador-V5.json` (**Create workflow → `...` → Import from file**).
 3. **Settings** del workflow → **Timezone: America/Costa_Rica**, para que el número de cotización y las fechas usen la hora de Costa Rica.
 4. Configurar las credenciales de cada nodo (7.2 y 7.3).
 5. Guardar y **Publish**.
@@ -491,7 +491,7 @@ Pruebas hechas en el chat de n8n, revisando en los **Logs** qué herramientas us
 
 ## 10. Desarrollo del proyecto y responsables
 
-El proyecto se desarrolló por versiones (v1 a v4). Primero se definió la problemática y el catálogo de precios en Google Sheets; luego se armó el flujo base en n8n con el AI Agent y sus herramientas; después se probó con conversaciones reales y de seguridad, y cada problema encontrado se corrigió en el prompt o en la configuración (sección 8.5). Al final se agregó la agenda de visitas, las zonas por cantón y la página web con el chat.
+El proyecto se desarrolló por versiones (v1 a v5). Primero se definió la problemática y el catálogo de precios en Google Sheets; luego se armó el flujo base en n8n con el AI Agent y sus herramientas; después se probó con conversaciones reales y de seguridad, y cada problema encontrado se corrigió en el prompt o en la configuración (sección 8.5). Al final se agregó la agenda de visitas, las zonas por cantón y la página web con el chat.
 
 
 | Integrante | Aporte                                                                                                                                                                                                                                |
