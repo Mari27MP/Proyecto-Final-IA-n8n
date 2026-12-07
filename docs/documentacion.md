@@ -2,8 +2,6 @@
 
 Proyecto final del curso **Inteligencia Artificial Aplicada**, Colegio Universitario de Cartago (CUC).
 
-> Las partes marcadas con **Verificar** son borradores que el grupo debe confirmar o ajustar. Las marcadas con ✏️ **Pendiente** requieren información que solo el grupo tiene (aportes de cada integrante).
-
 ## Índice
 1. [Descripción de la problemática](#1-descripción-de-la-problemática)
 2. [Rol de la IA](#2-rol-de-la-ia)
@@ -93,7 +91,7 @@ flowchart LR
 
 **Captura del flujo real en n8n:**
 
-![img.png](img.png)
+![Imagen flujo n8n.jpeg](Imagen%20flujo%20n8n.jpeg)
 
 *Figura 1. Flujo implementado en n8n. El Chat Trigger envía cada mensaje al AI Agent, que tiene conectados el modelo Gemini, la memoria y seis herramientas. Los triángulos rojos en los nodos indican credenciales aún sin asignar en esa instancia (el JSON exportado no incluye credenciales); al configurarlas, desaparecen.*
 
@@ -112,16 +110,16 @@ En la captura se ve que cada nodo muestra su operación: `Consultar_Precios` (re
 
 | Versión | Archivo | Cambios                                                                                                                                                                                                                                                       |
 |---|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| v1 | `flujo/cotizador-v1.json` | Primera versión funcional: Chat Trigger, AI Agent con Gemini y memoria, y las herramientas básicas (Consultar_Precios, Calculator y Registrar_Cotizacion). Prompt inicial con rol, etapas y restricciones básicas.                                            |
-| v2 | `flujo/cotizador-V2.json` | Se agregan `Enviar_Correo` (Gmail) y `Alertar_Encargado` (Telegram), la regla de visita técnica y la lista de productos con `requiere_visita`.                                                                                                                |
-| v3 | `flujo/cotizador-V3.json` | Correcciones tras las primeras pruebas: Regla de oro (no confirmar acciones sin usar la herramienta), id de cotización con formato `COT-AAAAMMDD-HHMMSS`, trato de "usted" y restricciones de seguridad (descuentos, cambio de rol, temas fuera del negocio). |
+| v1 | `flujo/cotizador-v1.json` | Primera versión funcional: Chat Trigger, AI Agent con Gemini y memoria, Consultar_Precios y Calculator. Prompt inicial con rol, etapas y restricciones básicas. |
+| v2 | `flujo/cotizador-V2.json` | Se agregan `Registrar_Cotizacion` (Google Sheets) y `Enviar_Correo` (Gmail). Se cambia el modelo a Gemini 3.1 Flash Lite. |
+| v3 | `flujo/cotizador-V3.json` | Se agrega `Alertar_Encargado` (Telegram) y el chat público para la página web. Correcciones tras las primeras pruebas: Regla de oro, id de cotización con formato `COT-AAAAMMDD-HHMMSS`, trato de "usted" y restricciones de seguridad. |
 | v4 | `flujo/cotizador-V4.json` | Nodo `Agendar_Visita` (Google Calendar), zonas por cantón con cargo de traslado, validaciones de datos, feriados, un producto por cotización, manejo de cliente sin correo y regla de no confirmar acciones que no se hicieron.                               |
 
 ---
 
 ## 4. Detalle de los nodos
 
-Todos los nodos siguen la misma estructura que el 4.9: tipo, para qué sirve, configuración y conexión con el AI Agent. Los nodos 4.3 al 4.8 se conectan al AI Agent como **sub-nodos** (modelo, memoria o herramienta), no mediante el flujo principal.
+Todos los nodos siguen la misma estructura que el 4.9: tipo, para qué sirve, configuración y conexión con el AI Agent. Los nodos 4.3 al 4.9 se conectan al AI Agent como **sub-nodos** (modelo, memoria o herramienta), no mediante el flujo principal.
 
 ### 4.1 When chat message received (Chat Trigger)
 
@@ -208,7 +206,7 @@ Todos los nodos siguen la misma estructura que el 4.9: tipo, para qué sirve, co
 | Hoja | Pestaña `Cotizaciones` |
 | Credencial | Google Sheets OAuth2 |
 
-**Para qué sirve:** guarda cada cotización como una fila nueva: número de cotización, fecha, datos del cliente (nombre, teléfono, correo), producto, medidas, cantidad, instalación, cantón, total y estado. Confirmar contra los encabezados reales de la hoja.
+**Para qué sirve:** guarda cada cotización como una fila nueva con 14 columnas: número de cotización, fecha, nombre, correo, teléfono, producto, ancho, alto, cantidad, área, si incluye instalación, total, si requiere visita y estado (ver `datos-prueba/estructura-hojas.md`).
 
 **Número de cotización:** el `id_cotizacion` **no lo inventa la IA**. Se genera con la fecha y la hora de Costa Rica (`COT-AAAAMMDD-HHMMSS`), por eso la zona horaria del workflow debe ser `America/Costa_Rica`. Ese mismo número se usa en el chat, el correo, el Calendar y Telegram.
 
@@ -295,7 +293,7 @@ El comportamiento del agente se controla con el System Message del nodo AI Agent
 | Versión | Cómo era el prompt |
 |---|---|
 | v1 | Prompt corto: rol de asistente de cotizaciones, etapas simples (saludar, pedir medidas, calcular, pedir datos y registrar) y restricciones mínimas (cotizar solo lo que está en la lista de precios). |
-| v2 | Se agregaron las etapas de correo y aviso al encargado, la regla de visita técnica por producto o por monto, y las instrucciones de qué herramienta usar y en qué orden. |
+| v2 | Se agregaron las etapas de registro de la cotización y envío por correo, y las instrucciones de qué herramienta usar y en qué orden. |
 | v3 | Se agregó la **Regla de oro**, el caso de reenvío de correo, el trato de "usted", el uso exacto del `id_cotizacion`, las restricciones de seguridad (descuentos, cambio de rol, temas fuera del negocio) y las validaciones de datos. |
 | v4 | Prompt final (sección 5): zonas por cantón, `Agendar_Visita`, feriados, un producto por cotización, cliente sin correo y alerta única al final. |
 
