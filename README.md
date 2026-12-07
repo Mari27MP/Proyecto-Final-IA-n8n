@@ -72,8 +72,8 @@ flowchart LR
 .
 ├── README.md                    Este archivo
 ├── USO_DE_IA_Cotizador.docx     Documentación del uso de IA
-├── flujo/                       JSON del flujo de n8n (v1 a v4)
-│   └── cotizador-V4.json        Versión final
+├── flujo/                       JSON del flujo de n8n (v1 a v5)
+│   └── cotizador-V5.json        Versión final
 ├── docs/
 │   ├── documentacion.md         Documentación técnica completa
 │   ├── prompt-agente.md         System Message del agente
@@ -92,7 +92,7 @@ flowchart LR
 Requisitos: n8n (local), cuenta de Google, bot de Telegram y clave de la API de Gemini.
 
 1. Iniciar n8n con `n8n` (o `npx n8n`) y abrir `http://localhost:5678`.
-2. Importar `flujo/cotizador-V4.json` (**Create workflow → `...` → Import from file**).
+2. Importar `flujo/cotizador-V5.json` (**Create workflow → `...` → Import from file**).
 3. En **Settings** del workflow, poner la zona horaria `America/Costa_Rica`.
 4. Crear la hoja de Google Sheets `Vidriera-Cotizador` con las pestañas `Precios` y `Cotizaciones`.
 5. Configurar las credenciales de Gemini, Google Sheets, Gmail, Google Calendar y Telegram (guía detallada en la sección 7 de [`docs/documentacion.md`](docs/documentacion.md)).
