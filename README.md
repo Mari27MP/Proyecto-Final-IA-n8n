@@ -42,7 +42,7 @@ flowchart LR
 |---|---|
 | When chat message received | Entrada: recibe los mensajes del chat de la página web |
 | AI Agent | Cerebro del flujo: decide qué responder y qué herramienta usar |
-| Google Gemini Chat Model | Modelo de lenguaje (Gemini 3.1 Flash Lite, temperatura 0.3) |
+| Google Gemini Chat Model | Modelo de lenguaje (Gemini 3.5 Flash, temperatura 0.3) |
 | Simple Memory | Recuerda los últimos 10 mensajes de la sesión |
 | Consultar_Precios | Lee la lista de precios (hoja `Precios`) |
 | Calculator | Hace todas las operaciones matemáticas |
@@ -77,7 +77,7 @@ flowchart LR
 ├── docs/
 │   ├── documentacion.md         Documentación técnica completa
 │   ├── prompt-agente.md         System Message del agente
-│   └── img.png                  Diagrama del flujo
+│   └── Imagen flujo n8n.jpeg    Captura del flujo
 ├── demo/
 │   └── guion-demo.md            Guion de la presentación y demo
 ├── datos-prueba/
