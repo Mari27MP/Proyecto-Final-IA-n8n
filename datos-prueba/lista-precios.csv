@@ -1,0 +1,8 @@
+codigo,producto,espesor_mm,precio_m2_crc,instalacion_m2_crc,requiere_visita,notas
+V01,Vidrio claro para ventana,4,18000,8000,no,Uso general en ventanas
+V02,Vidrio claro grueso,6,26000,9000,no,Ventanas grandes
+V03,Vidrio templado,8,65000,15000,si,Puertas y divisiones
+V04,Puerta de baño en vidrio templado,8,95000,20000,si,Incluye herrajes basicos
+V05,Espejo,4,28000,7000,no,Espejos de pared
+V06,Vidrio laminado de seguridad,6,45000,12000,si,Seguridad y vitrinas
+V07,Ventana corrediza aluminio y vidrio,5,70000,15000,si,Incluye marco de aluminio
