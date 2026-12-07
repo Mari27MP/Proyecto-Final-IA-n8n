@@ -66,22 +66,28 @@ flowchart LR
 - Un producto por cotización; medidas solo en metros o centímetros; el precio es siempre un **estimado**.
 - El agente no da descuentos, no acepta precios del cliente y no responde temas fuera del negocio.
 
-## Estructura del repositorio
 
 > Ajuste los nombres de carpetas si difieren de los reales.
 
+## Estructura del repositorio
+
 ```
 .
-├── README.md                  Este archivo
-├── flujo/                     JSON del flujo de n8n (versiones v1 a v4)
-│   └── cotizador-V4.json      Versión final
-├── web/
-│   └── index.html             Página web con el chat
-├── capturas/
-│   └── flujo-n8n.png          Captura del flujo
-├── documentacion.md           Documentación técnica completa
-├── prompt-agente.md           System Message del agente
-└── USO_DE_IA.docx             Documentación del uso de IA
+├── README.md                    Este archivo
+├── USO_DE_IA_Cotizador.docx     Documentación del uso de IA
+├── flujo/                       JSON del flujo de n8n (v1 a v4)
+│   └── cotizador-V4.json        Versión final
+├── docs/
+│   ├── documentacion.md         Documentación técnica completa
+│   ├── prompt-agente.md         System Message del agente
+│   └── img.png                  Diagrama del flujo
+├── demo/
+│   └── guion-demo.md            Guion de la presentación y demo
+├── datos-prueba/
+│   ├── lista-precios.csv        Lista de precios de ejemplo
+│   └── estructura-hojas.md      Estructura de las hojas de Google Sheets
+└── web/
+    └── index.html               Página web con el chat
 ```
 
 ## Cómo ejecutarlo
