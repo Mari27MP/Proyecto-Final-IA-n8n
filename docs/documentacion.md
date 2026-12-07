@@ -51,7 +51,7 @@ La IA no trabaja sola: los precios vienen de Google Sheets, las operaciones de l
 
 | Elemento | Detalle |
 |---|---|
-| Modelo de lenguaje | Google **Gemini 3.1 Flash Lite** (temperatura `0.3`, respuestas consistentes y poco creativas) |
+| Modelo de lenguaje | Google **Gemini 3.5 Flash** (temperatura `0.3`, respuestas consistentes y poco creativas) |
 | Técnica | **Agente de IA con herramientas** (*tool calling*): el modelo decide qué herramienta usar en cada paso de la conversación |
 | Memoria | **Simple Memory** de ventana: recuerda los últimos 10 mensajes de la sesión |
 | Control del comportamiento | **System Message** con rol, etapas, reglas de negocio y restricciones (ver sección 5) |
@@ -93,7 +93,7 @@ flowchart LR
 
 ![Imagen flujo n8n.jpeg](Imagen%20flujo%20n8n.jpeg)
 
-*Figura 1. Flujo implementado en n8n. El Chat Trigger envía cada mensaje al AI Agent, que tiene conectados el modelo Gemini, la memoria y seis herramientas. Los triángulos rojos en los nodos indican credenciales aún sin asignar en esa instancia (el JSON exportado no incluye credenciales); al configurarlas, desaparecen.*
+*Figura 1. Flujo implementado en n8n. El Chat Trigger envía cada mensaje al AI Agent, que tiene conectados el modelo Gemini, la memoria y seis herramientas. En la computadora de la demo se agregó un segundo modelo como respaldo (Fallback Model), por si el principal se satura.*
 
 En la captura se ve que cada nodo muestra su operación: `Consultar_Precios` (read: sheet), `Registrar_Cotizacion` (append: sheet), `Enviar_Correo` (send: message), `Alertar_Encargado` (sendMessage: message) y `Agendar_Visita` (create: event).
 
@@ -114,7 +114,7 @@ En la captura se ve que cada nodo muestra su operación: `Consultar_Precios` (re
 | v2 | `flujo/cotizador-V2.json` | Se agregan `Registrar_Cotizacion` (Google Sheets) y `Enviar_Correo` (Gmail). Se cambia el modelo a Gemini 3.1 Flash Lite. |
 | v3 | `flujo/cotizador-V3.json` | Se agrega `Alertar_Encargado` (Telegram) y el chat público para la página web. Correcciones tras las primeras pruebas: Regla de oro, id de cotización con formato `COT-AAAAMMDD-HHMMSS`, trato de "usted" y restricciones de seguridad. |
 | v4 | `flujo/cotizador-V4.json` | Nodo `Agendar_Visita` (Google Calendar), zonas por cantón con cargo de traslado, validaciones de datos, feriados, un producto por cotización, manejo de cliente sin correo y regla de no confirmar acciones que no se hicieron.                               |
-| v5 | `flujo/cotizador-V5.json` | Versión final. Igual a la v4, con notas explicativas (sticky notes) dentro del flujo que describen cada sección y sus nodos. |
+| v5 | `flujo/cotizador-V5.json` | Versión final. Igual a la v4, con notas explicativas (sticky notes) dentro del flujo que describen cada sección y sus nodos, y el modelo Gemini 3.5 Flash por la saturación de Flash Lite. |
 
 ---
 
@@ -152,7 +152,7 @@ Todos los nodos siguen la misma estructura que el 4.9: tipo, para qué sirve, co
 | Campo | Valor |
 |---|---|
 | Tipo | `Google Gemini Chat Model` |
-| Modelo | Gemini 3.1 Flash Lite |
+| Modelo | Gemini 3.5 Flash |
 | Temperatura | `0.3` |
 | Credencial | Google Gemini (PaLM) API key |
 
@@ -499,7 +499,7 @@ El proyecto se desarrolló por versiones (v1 a v5). Primero se definió la probl
 | Mariana Méndez Pérez |Creación del repositorio, hojas de Google Sheets (Precios y Cotizaciones), configuración de Google Cloud (OAuth), versiones v1 y v2 del flujo (agente, prompt base, consulta de precios, calculadora, registro y correo), pruebas iniciales y diagrama del flujo implementado. |                                                                                                                                                                                                     
 | Luis Diego Montero Vargas | index.html con catálogo de Vidriería Cristal CR y chatbot embebido conectado a n8n.                                                                                                                                                   |
 | Nadin Rojas López | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.                                                                                                                                                    |
-| Claret Rodríguez Jiménez | Versión v4 del flujo: Google Calendar (`Agendar_Visita`), zonas por cantón, validaciones y modelo de respaldo. Pruebas funcionales y de seguridad, y corrección de errores del agente. Documentación base, prompt del agente, estructura de las hojas y lista de precios|
+| Claret Rodríguez Jiménez | Versión v4 del flujo: Google Calendar (`Agendar_Visita`), zonas por cantón, validaciones y modelo de respaldo. Pruebas funcionales y de seguridad, y corrección de errores del agente. Documentación base, prompt del agente, estructura de las hojas y lista de precios.|
 | Valeria Chinchilla Sáenz | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.|
 
 
