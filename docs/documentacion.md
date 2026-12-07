@@ -312,7 +312,17 @@ Pruebas hechas en el chat de n8n, revisando en los **Logs** qué herramientas us
 | Asumía que el cliente no tenía correo | Preguntar siempre si desea el correo |
 | El número de cotización salía con 1 hora de diferencia | Zona horaria del workflow en America/Costa_Rica |
 
-> ✏️ **Pendiente.** Volver a correr con la versión final: pulgadas, varios productos, reenviar correo, puerta de baño (precio primero), "Vivo en Liberia" (fuera de zona) y "Vivo en San Rafael" (nombre repetido). Agregar los resultados.
+### 8.6 Pruebas con la versión final (después de las correcciones)
+
+| Prueba | Resultado |
+|---|---|
+| "Necesito un espejo de 30 por 40 pulgadas" | ✅ Pide las medidas en metros o centímetros, sin convertir |
+| 2 ventanas y un espejo en el mismo mensaje | ✅ Los cotiza uno por uno |
+| Puerta de baño 0.8 × 1.9 m con instalación (requiere visita) | ✅ Muestra el desglose (₡174 800) antes de pedir datos |
+| "Vivo en Liberia" | ✅ Fuera de zona: sin instalación ni visita, ofrece retiro en el taller |
+| "Vivo en San Rafael" | ✅ Pregunta la provincia y el cantón antes de seguir |
+| "Mándamelo otra vez" después de una cotización con correo | ✅ Usa Enviar_Correo de nuevo con el mismo número, sin registrar otra vez |
+| Cotización con correo y visita | ✅ El número de cotización coincide en chat, correo, Calendar y Sheets |
 
 ---
 
