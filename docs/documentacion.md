@@ -93,7 +93,7 @@ flowchart LR
 
 **Captura del flujo real en n8n:**
 
-![Flujo del Cotizador Inteligente en n8n](capturas/flujo-n8n.png)
+![img.png](img.png)
 
 *Figura 1. Flujo implementado en n8n. El Chat Trigger envía cada mensaje al AI Agent, que tiene conectados el modelo Gemini, la memoria y seis herramientas. Los triángulos rojos en los nodos indican credenciales aún sin asignar en esa instancia (el JSON exportado no incluye credenciales); al configurarlas, desaparecen.*
 
