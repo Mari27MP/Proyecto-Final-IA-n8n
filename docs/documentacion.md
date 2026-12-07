@@ -2,7 +2,7 @@
 
 Proyecto final del curso **Inteligencia Artificial Aplicada**, Colegio Universitario de Cartago (CUC).
 
-> Las secciones marcadas con ✏️ **Pendiente** están por completar. Cada una indica qué debe incluir.
+> Las partes marcadas con **Verificar** son borradores que el grupo debe confirmar o ajustar. Las marcadas con ✏️ **Pendiente** requieren información que solo el grupo tiene (aportes de cada integrante).
 
 ## Índice
 1. [Descripción de la problemática](#1-descripción-de-la-problemática)
@@ -20,10 +20,19 @@ Proyecto final del curso **Inteligencia Artificial Aplicada**, Colegio Universit
 
 ## 1. Descripción de la problemática
 
-> ✏️ **Pendiente.** Incluir:
-> - **Contexto y relevancia:** cómo trabajan hoy los talleres de vidrio y aluminio a medida en Costa Rica y por qué cotizar a mano es un problema.
-> - **Impacto:** tiempo que pierde el taller respondiendo mensajes con datos incompletos, ventas que se pierden por responder tarde, errores al calcular.
-> - **Por qué es un problema real:** ejemplo de un cliente que escribe "¿cuánto cuesta una ventana?" sin medidas ni tipo de vidrio.
+### Contexto y relevancia
+Los talleres de vidrio y aluminio a medida en Costa Rica son, en su mayoría, negocios pequeños donde el mismo encargado atiende al cliente, mide, fabrica e instala. Las consultas llegan por mensajes (chat, redes sociales, WhatsApp) y casi nunca vienen completas: el cliente pregunta "¿cuánto cuesta una ventana?" sin decir las medidas, el tipo de vidrio, la cantidad ni si necesita instalación.
+
+Para dar un precio, el encargado tiene que hacer una cadena de pasos manuales: preguntar los datos que faltan, buscar el precio por m² del producto, calcular el área, sumar la instalación, decidir si hace falta una visita técnica, revisar si el cliente vive en una zona que el taller atiende y sumar el traslado. Todo esto se repite en cada consulta.
+
+### Impacto en la organización
+- **Tiempo:** el encargado pierde buena parte del día respondiendo mensajes y haciendo cálculos en lugar de fabricar e instalar.
+- **Ventas perdidas:** si la respuesta tarda (por ejemplo, cuando el encargado está en una instalación o fuera del horario), el cliente pide precio en otro taller.
+- **Errores:** los cálculos a mano o de memoria (conversión de centímetros a metros, área por cantidad, instalación, traslado) pueden dar montos incorrectos.
+- **Desorden:** las cotizaciones quedan en chats sueltos, sin número, sin registro y sin seguimiento.
+
+### Un caso real
+Un cliente escribe: *"Buenas, ocupo un espejo pal baño, ¿cuánto sale?"*. No hay medidas, no se sabe si lo quiere con instalación ni dónde vive. Para cotizar, el encargado debe iniciar una conversación de varias idas y vueltas. Este proyecto automatiza esa conversación completa: pide lo que falta, calcula, valida la zona, registra la cotización y avisa al encargado solo cuando se necesita una persona (visita técnica, cliente sin correo o trabajo fuera del catálogo).
 
 ---
 
@@ -31,10 +40,14 @@ Proyecto final del curso **Inteligencia Artificial Aplicada**, Colegio Universit
 
 ### 2.1 Justificación del uso de IA
 
-> ✏️ **Pendiente.** Explicar por qué una IA resuelve mejor el problema que un formulario o un bot de opciones fijas. Ideas:
-> - El cliente escribe en lenguaje natural ("ocupo un espejo pal baño mae") y la IA lo entiende.
-> - La IA detecta qué datos faltan y los pide, sin que el cliente llene un formulario.
-> - La IA **toma decisiones**: si requiere visita técnica, si la zona está cubierta, cuándo avisar al encargado.
+Un formulario o un bot de opciones fijas obliga al cliente a adaptarse al sistema. Con IA ocurre al revés: el sistema se adapta al cliente.
+
+- **Lenguaje natural:** el cliente escribe como habla ("ocupo un espejo pal baño mae", "80 por 120 centímetros") y el modelo lo interpreta. Las pruebas (sección 8) muestran que entiende lenguaje informal, comas decimales y mensajes con varios productos.
+- **Detecta qué datos faltan:** el modelo revisa qué le hace falta (medidas, cantidad, instalación, cantón) y lo pregunta de forma conversacional, sin formulario.
+- **Toma decisiones:** decide si el trabajo requiere visita técnica, si la zona está cubierta, qué cargo de traslado aplica, qué herramienta usar y en qué orden, y cuándo avisar al encargado.
+- **Maneja casos imprevistos:** fechas relativas ("mañana a las 9"), productos fuera del catálogo, clientes sin correo o intentos de salirse del tema, algo muy difícil de cubrir con un árbol de opciones fijas.
+
+La IA no trabaja sola: los precios vienen de Google Sheets, las operaciones de la herramienta Calculator y las reglas de negocio están definidas en el prompt, de modo que el modelo conversa y decide, pero no inventa precios ni cálculos.
 
 ### 2.2 Modelo y técnicas aplicadas
 
@@ -46,7 +59,17 @@ Proyecto final del curso **Inteligencia Artificial Aplicada**, Colegio Universit
 | Control del comportamiento | **System Message** con rol, etapas, reglas de negocio y restricciones (ver sección 5) |
 | Cálculos | Herramienta **Calculator**: el modelo no calcula de memoria, así se evitan errores en los montos |
 
-> ✏️ **Pendiente.** Una breve explicación, en palabras propias, de qué es un agente de IA y en qué se diferencia de una cadena (*chain*) de tareas fija.
+**¿Qué es un agente de IA?** Es un modelo de lenguaje al que se le da un objetivo y un conjunto de herramientas, y que decide por sí mismo qué paso dar, qué herramienta usar y cuándo ya terminó. En este proyecto el agente conversa con el cliente, consulta los precios, calcula, registra y envía según lo que va necesitando la conversación.
+
+**Diferencia con una cadena (*chain*).** Una cadena es una secuencia fija: siempre se ejecutan los mismos pasos en el mismo orden (por ejemplo, recibir texto → resumirlo → guardarlo). Es predecible, pero no se adapta. Un agente, en cambio, elige el camino según el contexto: si el cliente no dio la cantidad, la pregunta; si el trabajo no requiere visita, no usa Agendar_Visita; si no hay correo, no usa Enviar_Correo.
+
+| | Chain | Agente |
+|---|---|---|
+| Orden de los pasos | Fijo, definido de antemano | Lo decide el modelo según la conversación |
+| Herramientas | Se llaman siempre | Se llaman solo cuando hacen falta |
+| Ideal para | Tareas repetitivas y predecibles | Conversaciones y decisiones con muchos casos |
+
+Para esta problemática se eligió un agente porque cada cotización es distinta (con o sin instalación, con o sin visita, con o sin correo, dentro o fuera de zona). Para evitar que el agente se descontrole, el orden de las acciones finales se fija en el prompt (Etapa 7).
 
 ---
 
@@ -68,7 +91,13 @@ flowchart LR
     A -.herramienta.-> L[Alertar_Encargado<br/>Telegram]
 ```
 
-> ✏️ **Pendiente.** Agregar una captura del flujo real en n8n.
+**Captura del flujo real en n8n:**
+
+![Flujo del Cotizador Inteligente en n8n](capturas/flujo-n8n.png)
+
+*Figura 1. Flujo implementado en n8n. El Chat Trigger envía cada mensaje al AI Agent, que tiene conectados el modelo Gemini, la memoria y seis herramientas. Los triángulos rojos en los nodos indican credenciales aún sin asignar en esa instancia (el JSON exportado no incluye credenciales); al configurarlas, desaparecen.*
+
+En la captura se ve que cada nodo muestra su operación: `Consultar_Precios` (read: sheet), `Registrar_Cotizacion` (append: sheet), `Enviar_Correo` (send: message), `Alertar_Encargado` (sendMessage: message) y `Agendar_Visita` (create: event).
 
 ### 3.2 Funcionamiento general
 
@@ -81,42 +110,136 @@ flowchart LR
 
 ### 3.3 Versiones del flujo
 
-| Versión | Archivo | Cambios |
-|---|---|---|
-| v1 | `flujo/cotizador-v1.json` | ✏️ Pendiente |
-| v2 | `flujo/cotizador-V2.json` | ✏️ Pendiente |
-| v3 | `flujo/cotizador-V3.json` | ✏️ Pendiente |
-| v4 | `flujo/cotizador-V4.json` | Nodo `Agendar_Visita` (Google Calendar), zonas por cantón con cargo de traslado, validaciones de datos, feriados, un producto por cotización, manejo de cliente sin correo y regla de no confirmar acciones que no se hicieron. |
+| Versión | Archivo | Cambios                                                                                                                                                                                                                                                       |
+|---|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| v1 | `flujo/cotizador-v1.json` | Primera versión funcional: Chat Trigger, AI Agent con Gemini y memoria, y las herramientas básicas (Consultar_Precios, Calculator y Registrar_Cotizacion). Prompt inicial con rol, etapas y restricciones básicas.                                            |
+| v2 | `flujo/cotizador-V2.json` | Se agregan `Enviar_Correo` (Gmail) y `Alertar_Encargado` (Telegram), la regla de visita técnica y la lista de productos con `requiere_visita`.                                                                                                                |
+| v3 | `flujo/cotizador-V3.json` | Correcciones tras las primeras pruebas: Regla de oro (no confirmar acciones sin usar la herramienta), id de cotización con formato `COT-AAAAMMDD-HHMMSS`, trato de "usted" y restricciones de seguridad (descuentos, cambio de rol, temas fuera del negocio). |
+| v4 | `flujo/cotizador-V4.json` | Nodo `Agendar_Visita` (Google Calendar), zonas por cantón con cargo de traslado, validaciones de datos, feriados, un producto por cotización, manejo de cliente sin correo y regla de no confirmar acciones que no se hicieron.                               |
 
 ---
 
 ## 4. Detalle de los nodos
 
-> ✏️ **Pendiente: nodos 4.1 a 4.8.** Para cada uno: tipo de nodo, para qué sirve, configuración principal y cómo se conecta con el AI Agent. El nodo 4.9 sirve de ejemplo.
+Todos los nodos siguen la misma estructura que el 4.9: tipo, para qué sirve, configuración y conexión con el AI Agent. Los nodos 4.3 al 4.8 se conectan al AI Agent como **sub-nodos** (modelo, memoria o herramienta), no mediante el flujo principal.
 
 ### 4.1 When chat message received (Chat Trigger)
-> ✏️ Pendiente. Dato: está configurado como chat público, modo *Embedded Chat* y CORS `*` para usarse desde la página web.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Chat Trigger` (`@n8n/n8n-nodes-langchain.chatTrigger`) |
+| Acceso | Chat **público** (*Make Chat Publicly Available*) |
+| Modo | *Embedded Chat*, para incrustarlo en la página web |
+| CORS | Orígenes permitidos `*`, para que la página web pueda llamarlo |
+
+**Para qué sirve:** es el punto de entrada. Recibe cada mensaje que el cliente escribe en el widget de chat y lo envía al AI Agent. También conserva un identificador de sesión, que usa la memoria para separar una conversación de otra.
+
+**Conexión:** salida principal → entrada del `AI Agent`.
 
 ### 4.2 AI Agent
-> ✏️ Pendiente.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `AI Agent` (`@n8n/n8n-nodes-langchain.agent`), agente con herramientas (*Tools Agent*) |
+| Fuente del texto | Mensaje del Chat Trigger |
+| System Message | Prompt completo en modo **Expression** (ver sección 5 y `prompt-agente.md`) |
+
+**Para qué sirve:** es el cerebro del flujo. Lee el mensaje, la memoria y el System Message, y decide si responde al cliente o si primero usa una herramienta (consultar precios, calcular, registrar, agendar, enviar correo o alertar). Repite este ciclo hasta tener la respuesta final.
+
+**Conexiones:** recibe el mensaje del Chat Trigger y tiene conectados el modelo (4.3), la memoria (4.4) y las seis herramientas (4.5 a 4.9).
 
 ### 4.3 Google Gemini Chat Model
-> ✏️ Pendiente.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Google Gemini Chat Model` |
+| Modelo | Gemini 3.1 Flash Lite |
+| Temperatura | `0.3` |
+| Credencial | Google Gemini (PaLM) API key |
+
+**Para qué sirve:** es el modelo de lenguaje que entiende al cliente, razona y escribe las respuestas. La temperatura baja (0.3) hace que sea más consistente y menos creativo, lo que importa en un proceso con precios y reglas de negocio.
+
+**Conexión:** entrada *Chat Model* del AI Agent.
 
 ### 4.4 Simple Memory
-> ✏️ Pendiente.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Simple Memory` (*Window Buffer Memory*) |
+| Ventana | Últimos **10 mensajes** |
+| Clave de sesión | Id de sesión del Chat Trigger |
+
+**Para qué sirve:** permite que el agente recuerde lo que el cliente ya dijo (medidas, cantón, nombre) y no repita preguntas. Cada cliente tiene su propia sesión, por lo que las conversaciones no se mezclan.
+
+**Conexión:** entrada *Memory* del AI Agent.
 
 ### 4.5 Consultar_Precios (Google Sheets Tool)
-> ✏️ Pendiente. Dato: lee la pestaña `Precios` de la hoja `Vidriera-Cotizador`.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Google Sheets Tool` |
+| Operación | Get Row(s) (leer filas) |
+| Documento | `Vidriera-Cotizador` |
+| Hoja | Pestaña `Precios` |
+| Credencial | Google Sheets OAuth2 |
+
+**Para qué sirve:** es la **única fuente de precios**. La pestaña tiene las columnas `codigo`, `producto`, `espesor_mm`, `precio_m2_crc`, `instalacion_m2_crc`, `requiere_visita` y `notas`. El agente la consulta siempre antes de dar un precio, y de ahí saca también si el producto requiere visita técnica. Para cambiar un precio basta editar la hoja, sin tocar el flujo.
+
+**Conexión:** entrada *Tool* del AI Agent.
 
 ### 4.6 Calculator
-> ✏️ Pendiente.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Calculator` (herramienta) |
+| Configuración | Ninguna |
+
+**Para qué sirve:** hace todas las operaciones matemáticas: conversión de centímetros a metros, área (ancho × alto × cantidad), costo del material, costo de instalación, subtotal y suma del traslado. Los modelos de lenguaje pueden equivocarse al calcular "de memoria", así que el prompt exige usar esta herramienta siempre. En los *Logs* de n8n se puede comprobar cada operación.
+
+**Conexión:** entrada *Tool* del AI Agent.
 
 ### 4.7 Registrar_Cotizacion (Google Sheets Tool)
-> ✏️ Pendiente. Dato: el `id_cotizacion` se genera con la fecha y hora (`COT-AAAAMMDD-HHMMSS`), no lo inventa la IA.
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Google Sheets Tool` |
+| Operación | Append Row (agregar fila) |
+| Documento | `Vidriera-Cotizador` |
+| Hoja | Pestaña `Cotizaciones` |
+| Credencial | Google Sheets OAuth2 |
+
+**Para qué sirve:** guarda cada cotización como una fila nueva: número de cotización, fecha, datos del cliente (nombre, teléfono, correo), producto, medidas, cantidad, instalación, cantón, total y estado. Confirmar contra los encabezados reales de la hoja.
+
+**Número de cotización:** el `id_cotizacion` **no lo inventa la IA**. Se genera con la fecha y la hora de Costa Rica (`COT-AAAAMMDD-HHMMSS`), por eso la zona horaria del workflow debe ser `America/Costa_Rica`. Ese mismo número se usa en el chat, el correo, el Calendar y Telegram.
+
+**Cuándo lo usa el agente:** una sola vez por cotización, cuando ya tiene nombre, apellido y teléfono.
+
+**Conexión:** entrada *Tool* del AI Agent.
 
 ### 4.8 Enviar_Correo (Gmail Tool) y Alertar_Encargado (Telegram Tool)
-> ✏️ Pendiente.
+
+**Enviar_Correo**
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Gmail Tool` |
+| Operación | Message → Send |
+| Credencial | Gmail OAuth2 |
+
+Envía al cliente el desglose de la cotización. Destinatario, asunto y cuerpo los llena la IA (`$fromAI`); el asunto y el cuerpo deben llevar el `id_cotizacion` exacto que devolvió `Registrar_Cotizacion`. Se usa solo si el cliente dio un correo válido, y se puede repetir si el cliente pide que se lo reenvíen (sin registrar de nuevo).
+
+**Alertar_Encargado**
+
+| Campo | Valor |
+|---|---|
+| Tipo | `Telegram Tool` |
+| Operación | Message → Send Message |
+| Chat ID | El del encargado del taller |
+| Credencial | Bot de Telegram creado con @BotFather |
+
+Avisa al encargado por Telegram en tres situaciones: (a) la cotización requiere visita técnica, (b) el cliente no tiene correo o no quiere recibirlo, o (c) pidió un trabajo que no está en la lista de precios. El mensaje incluye número de cotización, cliente, teléfono, producto, medidas, total, cantón, dirección y la fecha de la visita si se agendó. Se usa **una sola vez y al final**.
+
+**Conexión de ambos:** entrada *Tool* del AI Agent.
 
 ### 4.9 Agendar_Visita (Google Calendar Tool)
 
@@ -167,7 +290,16 @@ El comportamiento del agente se controla con el System Message del nodo AI Agent
 {{ $now.setZone('America/Costa_Rica').setLocale('es').toFormat("cccc dd 'de' LLLL yyyy, HH:mm") }}
 ```
 
-> ✏️ **Pendiente.** Describir cómo era el prompt en v1 a v3 (rol, etapas y restricciones iniciales).
+**Evolución del prompt.**
+
+| Versión | Cómo era el prompt |
+|---|---|
+| v1 | Prompt corto: rol de asistente de cotizaciones, etapas simples (saludar, pedir medidas, calcular, pedir datos y registrar) y restricciones mínimas (cotizar solo lo que está en la lista de precios). |
+| v2 | Se agregaron las etapas de correo y aviso al encargado, la regla de visita técnica por producto o por monto, y las instrucciones de qué herramienta usar y en qué orden. |
+| v3 | Se agregó la **Regla de oro**, el caso de reenvío de correo, el trato de "usted", el uso exacto del `id_cotizacion`, las restricciones de seguridad (descuentos, cambio de rol, temas fuera del negocio) y las validaciones de datos. |
+| v4 | Prompt final (sección 5): zonas por cantón, `Agendar_Visita`, feriados, un producto por cotización, cliente sin correo y alerta única al final. |
+
+El texto completo de la versión final está en [`prompt-agente.md`](prompt-agente.md).
 
 ---
 
@@ -234,7 +366,7 @@ Como n8n corre en local, Google pide un cliente OAuth propio:
 5. **Clientes → Crear cliente:** tipo **Aplicación web**, URI de redireccionamiento `http://localhost:5678/rest/oauth2-credential/callback`.
 6. Copiar el **Client ID** y el **Client Secret** en las credenciales de n8n (Google Sheets, Gmail y Google Calendar) y conectar con **Sign in with Google**.
 
-> ⚠️ El Client Secret nunca se sube al repositorio. Los JSON exportados de n8n no incluyen las credenciales.
+>  El Client Secret nunca se sube al repositorio. Los JSON exportados de n8n no incluyen las credenciales.
 
 ### 7.3 Telegram
 - Bot creado con **@BotFather**; el token va en la credencial de Telegram de n8n.
@@ -341,18 +473,37 @@ Pruebas hechas en el chat de n8n, revisando en los **Logs** qué herramientas us
 - Publicar n8n en un servidor para que la página funcione desde internet.
 - Permitir varios productos en una misma cotización con una hoja de detalle.
 
-> ✏️ **Pendiente.** Agregar otras limitaciones o mejoras que identifique el grupo.
+**Otras limitaciones**
+- El chat es público (CORS `*`), sin autenticación ni límite de mensajes: alguien podría abusar de él y gastar la cuota de Gemini.
+- Google Sheets funciona como base de datos, pero no está pensado para muchas escrituras al mismo tiempo.
+- El agente no puede ver imágenes ni planos: las medidas deben escribirse.
+- El precio es un **estimado**: el valor final siempre lo confirma el taller.
+- Si cambian los feriados o los cantones atendidos, hay que editar el prompt manualmente.
+
+**Otras mejoras**
+- Conectar el agente a **WhatsApp**, que es el canal que más usan los clientes.
+- Generar la cotización en **PDF** y adjuntarla al correo.
+- Panel o reporte con las cotizaciones del mes (cuántas se convirtieron en ventas).
+- Seguimiento automático: mensaje al cliente unos días después de cotizar.
+- Mover los feriados y las zonas a una pestaña de Google Sheets para no editar el prompt.
+- Agregar límite de uso o autenticación al chat público.
 
 ---
 
 ## 10. Desarrollo del proyecto y responsables
 
-> ✏️ **Pendiente.** Breve descripción de cómo se desarrolló el proyecto y qué hizo cada integrante.
+El proyecto se desarrolló por versiones (v1 a v4). Primero se definió la problemática y el catálogo de precios en Google Sheets; luego se armó el flujo base en n8n con el AI Agent y sus herramientas; después se probó con conversaciones reales y de seguridad, y cada problema encontrado se corrigió en el prompt o en la configuración (sección 8.5). Al final se agregó la agenda de visitas, las zonas por cantón y la página web con el chat.
 
-| Integrante | Aporte |
-|---|---|
-| Mariana Méndez Pérez | ✏️ Pendiente |
-| Luis Diego Montero Vargas | ✏️ Pendiente |
-| Nadin Rojas López | ✏️ Pendiente |
+
+| Integrante | Aporte                                                                                                                                                                                                                                |
+|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Mariana Méndez Pérez | Diagrama del flujo implementado                                                                                                                                                                                                       |
+| Luis Diego Montero Vargas | index.html con catálogo de Vidriería Cristal CR y chatbot embebido conectado a n8n.                                                                                                                                                   |
+| Nadin Rojas López | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.                                                                                                                                                    |
 | Claret Rodríguez Jiménez | Integración de Google Calendar (`Agendar_Visita`), configuración de credenciales de Google, zonas por cantón y cargo de traslado, validaciones y reglas del agente (v4), pruebas funcionales y de seguridad, conexión de la página web |
-| Valeria Chinchilla Sáenz | ✏️ Pendiente |
+| Valeria Chinchilla Sáenz | Detalle técnico de los nodos, configuraciones utilizadas y elaboración de la demo.                                                                                                                                                    |
+
+
+
+
+
