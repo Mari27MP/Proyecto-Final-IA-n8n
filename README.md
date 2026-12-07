@@ -66,9 +66,6 @@ flowchart LR
 - Un producto por cotización; medidas solo en metros o centímetros; el precio es siempre un **estimado**.
 - El agente no da descuentos, no acepta precios del cliente y no responde temas fuera del negocio.
 
-
-> Ajuste los nombres de carpetas si difieren de los reales.
-
 ## Estructura del repositorio
 
 ```
@@ -98,7 +95,7 @@ Requisitos: n8n (local), cuenta de Google, bot de Telegram y clave de la API de 
 2. Importar `flujo/cotizador-V4.json` (**Create workflow → `...` → Import from file**).
 3. En **Settings** del workflow, poner la zona horaria `America/Costa_Rica`.
 4. Crear la hoja de Google Sheets `Vidriera-Cotizador` con las pestañas `Precios` y `Cotizaciones`.
-5. Configurar las credenciales de Gemini, Google Sheets, Gmail, Google Calendar y Telegram (guía detallada en la sección 7 de [`documentacion.md`](documentacion.md)).
+5. Configurar las credenciales de Gemini, Google Sheets, Gmail, Google Calendar y Telegram (guía detallada en la sección 7 de [`docs/documentacion.md`](docs/documentacion.md)).
 6. Guardar y **Publish** el workflow.
 7. Copiar el **Chat URL** del nodo `When chat message received` y pegarlo en `web/index.html`, reemplazando `PEGA_AQUI_TU_CHAT_URL_DE_N8N`.
 8. Abrir `index.html` en el navegador y usar la burbuja de chat.
@@ -108,15 +105,18 @@ Requisitos: n8n (local), cuenta de Google, bot de Telegram y clave de la API de 
 ## Ejemplo de conversación
 
 > **Cliente:** Hola, ocupo cotizar unas ventanas
+>
 > **CotizaBot:** ¡Hola! Con gusto le ayudo. ¿Qué tipo de ventana necesita y cuáles son las medidas?
+>
 > **Cliente:** 6 ventanas de vidrio claro de 2 por 1.5 metros, con instalación. Vivo en Paraíso.
+>
 > **CotizaBot:** *(muestra el desglose: 18 m², material e instalación ₡468 000 + traslado ₡5 000 = **₡473 000** estimado; requiere visita técnica)* ¿Me indica su nombre, teléfono, correo y el día y la hora para la visita?
 
 Al final, el agente registra la cotización, agenda la visita, envía el correo y alerta al encargado, usando el mismo número de cotización en todos los sistemas.
 
 ## Pruebas
 
-Se probó el flujo completo, las validaciones de datos (medidas, cantidades, teléfono y correo), las fechas de visita (domingos, feriados, fechas pasadas) y la seguridad (descuentos, cambio de rol, temas fuera del negocio, datos de otros clientes). El detalle y los problemas encontrados con sus correcciones están en la sección 8 de [`documentacion.md`](documentacion.md).
+Se probó el flujo completo, las validaciones de datos (medidas, cantidades, teléfono y correo), las fechas de visita (domingos, feriados, fechas pasadas) y la seguridad (descuentos, cambio de rol, temas fuera del negocio, datos de otros clientes). El detalle y los problemas encontrados con sus correcciones están en la sección 8 de [`docs/documentacion.md`](docs/documentacion.md).
 
 ## Limitaciones
 
@@ -129,9 +129,9 @@ Más limitaciones y mejoras futuras (WhatsApp, cotización en PDF, disponibilida
 
 ## Documentación
 
-- [`documentacion.md`](documentacion.md): documentación técnica completa (problemática, rol de la IA, nodos, reglas, instalación, pruebas).
-- [`prompt-agente.md`](prompt-agente.md): System Message completo del agente.
-- `USO_DE_IA.docx`: uso de IA durante el desarrollo.
+- [`docs/documentacion.md`](docs/documentacion.md): documentación técnica completa (problemática, rol de la IA, nodos, reglas, instalación, pruebas).
+- [`docs/prompt-agente.md`](docs/prompt-agente.md): System Message completo del agente.
+- [`USO_DE_IA_Cotizador.docx`](USO_DE_IA_Cotizador.docx): uso de IA durante el desarrollo.
 
 ## Equipo
 
