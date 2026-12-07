@@ -114,6 +114,7 @@ En la captura se ve que cada nodo muestra su operación: `Consultar_Precios` (re
 | v2 | `flujo/cotizador-V2.json` | Se agregan `Registrar_Cotizacion` (Google Sheets) y `Enviar_Correo` (Gmail). Se cambia el modelo a Gemini 3.1 Flash Lite. |
 | v3 | `flujo/cotizador-V3.json` | Se agrega `Alertar_Encargado` (Telegram) y el chat público para la página web. Correcciones tras las primeras pruebas: Regla de oro, id de cotización con formato `COT-AAAAMMDD-HHMMSS`, trato de "usted" y restricciones de seguridad. |
 | v4 | `flujo/cotizador-V4.json` | Nodo `Agendar_Visita` (Google Calendar), zonas por cantón con cargo de traslado, validaciones de datos, feriados, un producto por cotización, manejo de cliente sin correo y regla de no confirmar acciones que no se hicieron.                               |
+| v5 | `flujo/cotizador-V5.json` | Versión final. Igual a la v4, con notas explicativas (sticky notes) dentro del flujo que describen cada sección y sus nodos. |
 
 ---
 
