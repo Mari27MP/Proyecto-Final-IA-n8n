@@ -1,68 +1,140 @@
-# Cotizador Inteligente — Vidriería Cristal CR
+# Cotizador Inteligente: Vidriería Cristal CR
 
-Proyecto final del curso **Inteligencia Artificial Aplicada (CUC)**.  
-Agente de IA construido en **n8n** que atiende clientes mediante un chatbot embebido en una página web, calcula presupuestos de vidrio y espejos a la medida, registra cada cotización en Google Sheets, envía el desglose por correo electrónico y notifica al encargado del taller por Telegram cuando el proyecto requiere visita técnica.
+Agente de IA en **n8n** que atiende por chat a los clientes de un taller de vidrio, calcula el presupuesto, registra la cotización, agenda la visita técnica y avisa al encargado cuando hace falta una persona.
 
----
+Proyecto final del curso **BD-151 Inteligencia Artificial Aplicada**, Colegio Universitario de Cartago (CUC), 2026. Profesor: Osvaldo González Chaves.
 
-## ¿Qué hace el agente?
+![Flujo del Cotizador Inteligente en n8n](capturas/flujo-n8n.png)
 
-1. **Atiende al cliente** desde la página web (`web/index.html`) o el chat de n8n y solicita los datos necesarios (producto, medidas, cantidad e instalación).
-2. **Consulta el catálogo vigente** en Google Sheets (`Vidriera-Cotizador`, pestaña `Precios`).
-3. **Calcula el presupuesto** con la herramienta `Calculator` (convierte centímetros a metros, calcula el área y suma instalación si aplica).
-4. **Registra la cotización** en Google Sheets (pestaña `Cotizaciones`) con un número único.
-5. **Envía el desglose oficial** al correo del cliente mediante Gmail.
-6. **Valida la zona de cobertura** (solo provincia de Cartago) y suma el **cargo de traslado** según el cantón cuando hay instalación o visita técnica.
-7. **Alerta al encargado del taller** por Telegram (`Alertar_Encargado`) cuando el trabajo requiere visita técnica (`requiere_visita = si` o subtotal mayor a ₡300 000) o cuando el cliente no tiene correo.
-8. **Agenda la visita técnica** en Google Calendar (`Agendar_Visita`) cuando aplica, con el día, la hora y la dirección que da el cliente, dentro del horario de visitas del taller.
+## El problema
 
-La documentación completa (reglas de negocio, configuración y pruebas) está en [`docs/documentacion.md`](docs/documentacion.md).
+Los talleres de vidrio y aluminio a medida reciben consultas con datos incompletos ("¿cuánto cuesta una ventana?"). Para dar un precio, el encargado debe preguntar las medidas, buscar el precio por m², calcular, decidir si hace falta visita técnica y revisar si el cliente vive en la zona. Eso consume tiempo, se pierden clientes por responder tarde y los cálculos a mano pueden tener errores.
 
----
+## La solución
+
+**CotizaBot** conversa con el cliente en lenguaje natural desde un chat en la página web:
+
+1. Identifica el producto y pide lo que falta (medidas, cantidad, instalación, cantón).
+2. Consulta los precios en Google Sheets y calcula con una herramienta Calculator.
+3. Valida la zona y suma el cargo de traslado.
+4. Muestra el desglose del presupuesto estimado.
+5. Registra la cotización, agenda la visita técnica (si aplica), envía el correo (si hay correo) y alerta al encargado por Telegram (si aplica).
+
+## ¿Por qué un agente de IA?
+
+Un formulario o un bot de opciones fijas obliga al cliente a adaptarse. Un **agente** entiende mensajes como "ocupo un espejo pal baño" y decide en cada paso qué hacer: qué dato pedir, qué herramienta usar y cuándo avisar al encargado. A diferencia de una *chain* de pasos fijos, cada cotización sigue su propio camino (con o sin visita, con o sin correo, dentro o fuera de zona).
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    W[Página web<br/>widget de chat] --> T[When chat message received]
+    T --> A{{AI Agent}}
+    M[Google Gemini<br/>Chat Model] -.modelo.-> A
+    S[Simple Memory] -.memoria.-> A
+    A -.herramienta.-> P[Consultar_Precios<br/>Google Sheets]
+    A -.herramienta.-> C[Calculator]
+    A -.herramienta.-> R[Registrar_Cotizacion<br/>Google Sheets]
+    A -.herramienta.-> V[Agendar_Visita<br/>Google Calendar]
+    A -.herramienta.-> E[Enviar_Correo<br/>Gmail]
+    A -.herramienta.-> L[Alertar_Encargado<br/>Telegram]
+```
+
+| Nodo | Función |
+|---|---|
+| When chat message received | Entrada: recibe los mensajes del chat de la página web |
+| AI Agent | Cerebro del flujo: decide qué responder y qué herramienta usar |
+| Google Gemini Chat Model | Modelo de lenguaje (Gemini 3.1 Flash Lite, temperatura 0.3) |
+| Simple Memory | Recuerda los últimos 10 mensajes de la sesión |
+| Consultar_Precios | Lee la lista de precios (hoja `Precios`) |
+| Calculator | Hace todas las operaciones matemáticas |
+| Registrar_Cotizacion | Guarda la cotización (hoja `Cotizaciones`) con un número `COT-AAAAMMDD-HHMMSS` |
+| Agendar_Visita | Crea el evento de la visita técnica en Google Calendar |
+| Enviar_Correo | Envía la cotización al cliente por Gmail |
+| Alertar_Encargado | Avisa al encargado por Telegram |
+
+## Reglas de negocio
+
+- **Visita técnica:** se requiere si el producto lo indica o si el subtotal supera ₡300 000.
+- **Horario de visitas:** lunes a viernes de 8:00 a 16:00 y sábados de 8:00 a 12:00; no hay visitas domingos ni feriados, y debe ser desde el día siguiente.
+- **Zona:** solo provincia de Cartago.
+
+| Zona | Cantones | Traslado |
+|---|---|---|
+| 1 | Cartago (central) | Sin cargo |
+| 2 | Paraíso, Oreamuno, El Guarco, La Unión | ₡5 000 |
+| 3 | Alvarado, Jiménez, Turrialba | ₡10 000 |
+
+- Un producto por cotización; medidas solo en metros o centímetros; el precio es siempre un **estimado**.
+- El agente no da descuentos, no acepta precios del cliente y no responde temas fuera del negocio.
 
 ## Estructura del repositorio
 
-| Carpeta / Archivo | Contenido |
-| :--- | :--- |
-| `README.md` | Descripción general, arquitectura y guía de uso del proyecto. |
-| `flujo/` | Versiones exportadas del flujo en n8n (`cotizador-v1.json`, `cotizador-V2.json`, `cotizador-V3.json`, `cotizador-V4.json`). |
-| `web/` | Página web de demostración de **Vidriería Cristal CR** (`index.html`) con el widget oficial de chat de n8n integrado. |
-| `docs/` | Documentación detallada del flujo, reglas de negocio, configuración y pruebas (`documentacion.md`). |
-| `demo/` | Guion para la presentación y demostración en vivo (cero PPT). |
-| `datos-prueba/` | Casos de prueba funcionales y de seguridad del agente. |
+> Ajuste los nombres de carpetas si difieren de los reales.
 
----
+```
+.
+├── README.md                  Este archivo
+├── flujo/                     JSON del flujo de n8n (versiones v1 a v4)
+│   └── cotizador-V4.json      Versión final
+├── web/
+│   └── index.html             Página web con el chat
+├── capturas/
+│   └── flujo-n8n.png          Captura del flujo
+├── documentacion.md           Documentación técnica completa
+├── prompt-agente.md           System Message del agente
+└── USO_DE_IA.docx             Documentación del uso de IA
+```
 
-## Arquitectura del flujo en n8n
+## Cómo ejecutarlo
 
-| Nodo | Tipo | Función |
-| :--- | :--- | :--- |
-| `When chat message received` | Chat Trigger | Recibe los mensajes del cliente desde la web o el chat de n8n. |
-| `AI Agent` | Agente | Orquesta la conversación y decide qué herramienta ejecutar en cada etapa. |
-| `Google Gemini Chat Model` | Modelo LLM | **Gemini 3.1 Flash Lite** (temperatura `0.3`). |
-| `Simple Memory` | Memoria | Recuerda los últimos 10 mensajes de la sesión. |
-| `Consultar_Precios` | Google Sheets Tool | Lee la pestaña `Precios` de la hoja `Vidriera-Cotizador`. |
-| `Calculator` | Tool | Realiza los cálculos de área, costos y total en colones. |
-| `Registrar_Cotizacion` | Google Sheets Tool | Guarda cada cotización en la pestaña `Cotizaciones`. |
-| `Enviar_Correo` | Gmail Tool | Envía el detalle completo de la cotización al cliente. |
-| `Alertar_Encargado` | Telegram Tool | Envía una alerta inmediata al encargado cuando aplica visita técnica. |
-| `Agendar_Visita` | Google Calendar Tool | Crea el evento de la visita técnica en el calendario del taller. |
+Requisitos: n8n (local), cuenta de Google, bot de Telegram y clave de la API de Gemini.
 
----
+1. Iniciar n8n con `n8n` (o `npx n8n`) y abrir `http://localhost:5678`.
+2. Importar `flujo/cotizador-V4.json` (**Create workflow → `...` → Import from file**).
+3. En **Settings** del workflow, poner la zona horaria `America/Costa_Rica`.
+4. Crear la hoja de Google Sheets `Vidriera-Cotizador` con las pestañas `Precios` y `Cotizaciones`.
+5. Configurar las credenciales de Gemini, Google Sheets, Gmail, Google Calendar y Telegram (guía detallada en la sección 7 de [`documentacion.md`](documentacion.md)).
+6. Guardar y **Publish** el workflow.
+7. Copiar el **Chat URL** del nodo `When chat message received` y pegarlo en `web/index.html`, reemplazando `PEGA_AQUI_TU_CHAT_URL_DE_N8N`.
+8. Abrir `index.html` en el navegador y usar la burbuja de chat.
 
-## Cómo ejecutar el proyecto en local
+> Los JSON exportados de n8n **no incluyen credenciales**: cada persona debe conectar las suyas. Nunca suba claves ni tokens al repositorio.
 
-### 1. Levantar n8n e importar el flujo
-1. Iniciar n8n en local (`npx n8n` o Docker).
-2. Importar `flujo/cotizador-V4.json` desde **Create Workflow → `...` → Import from file**.
-3. Configurar las credenciales propias en cada nodo: **Google Gemini**, **Google Sheets**, **Gmail**, **Telegram** y **Google Calendar** (en `Agendar_Visita`, elegir el calendario del taller).
-4. En el nodo `When chat message received`, activar **Make Chat Publicly Available**, elegir modo **Embedded Chat** y colocar `*` en **Allowed Origins (CORS)**.
-5. En **`...` → Settings** del workflow, poner **Timezone: America/Costa_Rica**.
-6. Guardar (`Ctrl + S`) y hacer clic en **Publish** (arriba a la derecha).
+## Ejemplo de conversación
 
-### 2. Conectar y abrir la página web (`web/index.html`)
-1. Copiar el **Chat URL** generado en el nodo `When chat message received`.
-2. Abrir `web/index.html`, buscar la línea `webhookUrl:` y pegar el enlace.
-3. Abrir `web/index.html` con **Live Server** en VS Code (o ejecutando `python -m http.server 8000` dentro de la carpeta `web/` y entrando a `http://localhost:8000`).
+> **Cliente:** Hola, ocupo cotizar unas ventanas
+> **CotizaBot:** ¡Hola! Con gusto le ayudo. ¿Qué tipo de ventana necesita y cuáles son las medidas?
+> **Cliente:** 6 ventanas de vidrio claro de 2 por 1.5 metros, con instalación. Vivo en Paraíso.
+> **CotizaBot:** *(muestra el desglose: 18 m², material e instalación ₡468 000 + traslado ₡5 000 = **₡473 000** estimado; requiere visita técnica)* ¿Me indica su nombre, teléfono, correo y el día y la hora para la visita?
 
-> **Nota de seguridad:** Este repositorio es público. Antes de subir cualquier versión del flujo `.json`, verificar que no contenga credenciales ni tokens (`GOCSPX`, `AIza` o tokens de Telegram).
+Al final, el agente registra la cotización, agenda la visita, envía el correo y alerta al encargado, usando el mismo número de cotización en todos los sistemas.
+
+## Pruebas
+
+Se probó el flujo completo, las validaciones de datos (medidas, cantidades, teléfono y correo), las fechas de visita (domingos, feriados, fechas pasadas) y la seguridad (descuentos, cambio de rol, temas fuera del negocio, datos de otros clientes). El detalle y los problemas encontrados con sus correcciones están en la sección 8 de [`documentacion.md`](documentacion.md).
+
+## Limitaciones
+
+- Gemini en su versión gratuita tiene límite de uso por minuto.
+- n8n corre en local, así que la página solo funciona en el equipo donde está n8n.
+- El agente no revisa si ya hay otra visita a la misma hora.
+- El traslado se calcula por cantón, no por distancia exacta.
+
+Más limitaciones y mejoras futuras (WhatsApp, cotización en PDF, disponibilidad del calendario) en la sección 9 de la documentación.
+
+## Documentación
+
+- [`documentacion.md`](documentacion.md): documentación técnica completa (problemática, rol de la IA, nodos, reglas, instalación, pruebas).
+- [`prompt-agente.md`](prompt-agente.md): System Message completo del agente.
+- `USO_DE_IA.docx`: uso de IA durante el desarrollo.
+
+## Equipo
+
+- Mariana Méndez Pérez
+- Luis Diego Montero Vargas
+- Nadin Rojas López
+- Claret Rodríguez Jiménez
+- Valeria Chinchilla Sáenz
+
+Colegio Universitario de Cartago (CUC), 2026.
